@@ -1410,3 +1410,37 @@ footer ul li a{
   font-weight: 500;
 }
 
+
+/* ===== Skill Chips ===== */
+.skill-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.skill-chip{
+  padding: 6px 14px;
+  border: 1px solid rgba(0,0,0,0.35);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.stack-card:hover .skill-chip{
+  border-color: rgba(255,255,255,0.5);
+}
+
+/* ===== Project icon (projects without a screenshot) ===== */
+.project-icon{
+  width: 96px;
+  height: 96px;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  color: white;
+  background-image: linear-gradient(to right,rgb(0,157,255),rgb(255,0,255));
+}
+.project-bullets{
+  text-align: left;
+  padding-left: 1.2rem;
+}

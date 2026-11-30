@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-    <title>Portfolio</title>
+    <meta name="description" content="Deeyan Vadwala — MS Computer Science student at Northeastern building LLM, retrieval, and agent systems.">
+    <title>Deeyan Vadwala | Portfolio</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon1.png">
 </head>
 
@@ -17,6 +18,7 @@
         <a href="#about" class="logo"><span>Deeyan Vadwala</span></a>
         <ul class="nav-links">
             <li><a href="#about-me">About</a></li>
+            <li><a href="#education">Education</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -37,7 +39,7 @@
                 <div class="text">
                     <h3>Hi, I'm</h3>
                     <h1>Deeyan Vadwala</h1>
-                    <span>Software Engineer </span>
+                    <span>MS CS @ Northeastern · LLM, Retrieval &amp; Agent Systems</span>
                 </div>
 
                 <div class="btn-group">
@@ -56,10 +58,26 @@
     <section id="about-me" class="about-me">
         <h2 class="section-title">About Me</h2>
         <p>
-            Hi, I’m Deeyan Vadwala, a Software Engineer with a strong foundation in Python, backend development, and AI systems. I specialize in building scalable applications using Flask, REST APIs, and cloud technologies, and I have hands-on experience working with machine learning models and large language models such as LLaMA 3. Through projects and internships, I’ve focused on solving real-world problems by designing efficient, reliable, and production-ready software.
+            Hi, I’m Deeyan Vadwala, an MS Computer Science student at Northeastern University (expected Dec 2027) who builds LLM, retrieval, and agent systems that are measured, not just demoed. I built a RAG system that cut false refusals from 30% to 10% and blocked 8 of 8 prompt-injection attacks, and I ship test suites and CI with most of my projects. My work spans hybrid search, LLM evaluation, MCP servers, and Python backends.
         </p>
     </section>
 
+    <section id="education" class="experience">
+        <h2 class="section-title">Education</h2>
+        <div class="grid">
+            <div class="grid-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Northeastern University — Boston, MA</span>
+                <h3>Master of Science in Computer Science · Expected Dec 2027</h3>
+                <p>Relevant coursework: Algorithms, Programming Paradigms, Database Systems, Foundations of Artificial Intelligence.</p>
+            </div>
+            <div class="grid-card">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Indus University — Ahmedabad, India</span>
+                <h3>B.Tech in Computer Science and Engineering · Oct 2021 – May 2025</h3>
+            </div>
+        </div>
+    </section>
 
 
   
@@ -75,10 +93,10 @@
       <div class="grid-card">
         <i class="fa-solid fa-laptop-code"></i>
         <span>Software Engineer Intern — Prodigy InfoTech</span>
-        <h3>4 month</h3>
+        <h3>June 2024 – July 2024 · India</h3>
 
-<p>
-Built a RAG + Knowledge Graph chatbot achieving <b>sub-3s</b> responses and reducing hallucinations by <b>22%</b>.Benchmarked GPT and open-source LLMs (LLaMA, Mistral) using prompt engineering to evaluate quality and hallucination rates.Implemented cryptography + image encryption pipelines processing <b>100K+</b> pixels/characters per run.Built a Scapy packet analyzer capturing and parsing <b>1,000+</b> live packets/session for network monitoring.
+        <p>
+Built Python data-protection tools with the <b>cryptography</b> library, including pixel-level RGB image encryption, and optimized encryption routines in <b>C++</b> for speed and memory use. Developed a <b>Scapy</b>-based packet analyzer that captures live IP traffic and extracts source/destination, protocol, and payload data, plus scripts that automate validation and sanitization of traffic logs.
         </p>
       </div>
 
@@ -87,7 +105,7 @@ Built a RAG + Knowledge Graph chatbot achieving <b>sub-3s</b> responses and redu
         <span>AWS Cloud Computing Training</span>
         <h3>1 month</h3>
 
-        <p>Acquired skills in deploying and managing cloud infrastructure using AWS, including EC2, S3, RDS, Lambda, IAM, and VPC. Trained in configuring, monitoring, and automating tasks within AWS, with a focus on security best practices and cost optimization. Achievements include enhancing infrastructure efficiency, security, and reducing operational costs.</p>
+        <p>Hands-on training in deploying and managing cloud infrastructure on AWS (EC2, S3, Lambda, IAM, VPC), with a focus on security best practices. Earned AWS Academy Graduate credentials in Cloud Foundations and Machine Learning Foundations (2024).</p>
       </div>
 
     </div>
@@ -101,6 +119,66 @@ Built a RAG + Knowledge Graph chatbot achieving <b>sub-3s</b> responses and redu
   <h2 class="section-title">Recent Projects</h2>
 
   <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+      <h3>ConflictRAG</h3>
+
+      <p class="project-subtitle"><b>Source-Conflict-Aware RAG</b></p>
+
+      <ul class="project-bullets">
+        <li>Retrieval-augmented QA over 12 NASA Mars-mission studies (1997–2015) with hybrid BM25 + embedding retrieval and cross-encoder reranking, running fully on local hardware at $0 cost</li>
+        <li>44-question eval set with hash-frozen dev/test splits, gold answers verified by page and exact quote, and an LLM judge validated against hand labels</li>
+        <li>On the held-out test set, correct-or-partial answers rose from 50% to 70% and false refusals fell from 30% to 10%</li>
+        <li>Red-teamed with 8 prompt-injection attacks: a prompt-only defense let 5 of 8 through; a SHA-256 provenance check on retrieved documents blocked all 8</li>
+        <li>CI rebuilds the index from source PDFs and replays cached LLM outputs, so a changed prompt or a retrieval regression fails the build</li>
+      </ul>
+
+      <p class="project-tech"><strong>Tech:</strong> Python, Ollama, ChromaDB, BM25, Gradio</p>
+
+      <div class="btn-group">
+        <div class="btn"><a href="https://github.com/deeyanvadwala/ConflictRAG">GitHub Repo</a></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon"><i class="fa-solid fa-server"></i></div>
+      <h3>ServiceLens</h3>
+
+      <p class="project-subtitle"><b>MCP Server for Service Catalog Queries</b></p>
+
+      <ul class="project-bullets">
+        <li>MCP server with 11 read-only tools that lets an AI agent answer ownership, version, CI-health, and staleness questions from live GitHub data across 19 repos</li>
+        <li>Cross-signal attention report ranking services by missing CODEOWNERS, missing CI, and inactivity — a view no single API provides</li>
+        <li>22 offline unit tests in GitHub Actions CI and a 10-question agent eval suite (10/10), used to fix hidden error messages and the agent answering from local files instead of the tools</li>
+      </ul>
+
+      <p class="project-tech"><strong>Tech:</strong> Python, MCP, GitHub API, GitHub Actions</p>
+
+      <div class="btn-group">
+        <div class="btn"><a href="https://github.com/deeyanvadwala/servicelens-mcp">GitHub Repo</a></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+      <h3>Semantic Code Search</h3>
+
+      <p class="project-subtitle"><b>Code Search Using Neural Embeddings</b></p>
+
+      <ul class="project-bullets">
+        <li>Natural-language code search over 200K CodeSearchNet Python functions using E5 embeddings and a FAISS IVF index, with a Streamlit UI that indexes uploaded code at runtime via an AST parser</li>
+        <li>Found and fixed evaluation data leakage that made TF-IDF look 4× better; on the corrected benchmark, dense retrieval reached 2.3× the TF-IDF baseline (MRR 0.51 vs 0.22, 500 queries, p &lt; 0.001)</li>
+        <li>Bootstrap-CI ablations showed hand-tuned re-ranking overfit (−0.17 MRR) and hybrid RRF only helps with high lexical overlap, so dense-only is the default</li>
+        <li>Tuned FAISS nprobe 20 → 200 for +27% MRR at ~6 ms extra latency; 45-test pytest suite with GitHub Actions CI</li>
+      </ul>
+
+      <p class="project-tech"><strong>Tech:</strong> Python, PyTorch, FAISS, scikit-learn, Streamlit</p>
+
+      <div class="btn-group">
+        <div class="btn"><a href="https://github.com/deeyanvadwala/Semantic-Code-Search-and-Recommendation-Using-Neural-Embeddings">GitHub Repo</a></div>
+      </div>
+    </div>
 
     <div class="project-card">
       <img src="assets/img/agrorishi.png" alt="AgroRishi">
@@ -188,173 +266,69 @@ Built a RAG + Knowledge Graph chatbot achieving <b>sub-3s</b> responses and redu
 
   <div class="stack-grid">
 
-    <!-- Languages -->
     <div class="stack-card">
-      <h3>Programming Languages</h3>
-
-      <div class="stack-item">
-        <span class="stack-label">Python</span>
-        <div class="stack-bar"><span class="fill python"></span></div>
-        <span class="stack-percent">85%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Java</span>
-        <div class="stack-bar"><span class="fill java"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">C / C++</span>
-        <div class="stack-bar"><span class="fill cpp"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">SQL</span>
-        <div class="stack-bar"><span class="fill sql"></span></div>
-        <span class="stack-percent">75%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Dart</span>
-        <div class="stack-bar"><span class="fill dart"></span></div>
-        <span class="stack-percent">65%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">HTML / CSS</span>
-        <div class="stack-bar"><span class="fill web"></span></div>
-        <span class="stack-percent">75%</span>
+      <h3>Languages</h3>
+      <div class="skill-chips">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">C++</span>
+        <span class="skill-chip">Java</span>
+        <span class="skill-chip">SQL</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">HTML / CSS</span>
+        <span class="skill-chip">Dart</span>
       </div>
     </div>
 
-    <!-- Frameworks & Libraries -->
     <div class="stack-card">
-      <h3>Frameworks & Libraries</h3>
-
-      <div class="stack-item">
-        <span class="stack-label">Flask</span>
-        <div class="stack-bar"><span class="fill flask"></span></div>
-        <span class="stack-percent">80%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">REST APIs</span>
-        <div class="stack-bar"><span class="fill rest"></span></div>
-        <span class="stack-percent">80%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">LangChain</span>
-        <div class="stack-bar"><span class="fill langchain"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Pandas / NumPy</span>
-        <div class="stack-bar"><span class="fill data"></span></div>
-        <span class="stack-percent">75%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Flutter</span>
-        <div class="stack-bar"><span class="fill flutter"></span></div>
-        <span class="stack-percent">65%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Scapy</span>
-        <div class="stack-bar"><span class="fill scapy"></span></div>
-        <span class="stack-percent">60%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Bootstrap</span>
-        <div class="stack-bar"><span class="fill bootstrap"></span></div>
-        <span class="stack-percent">65%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">JUnit</span>
-        <div class="stack-bar"><span class="fill junit"></span></div>
-        <span class="stack-percent">60%</span>
+      <h3>AI/ML &amp; Retrieval</h3>
+      <div class="skill-chips">
+        <span class="skill-chip">PyTorch</span>
+        <span class="skill-chip">LangChain</span>
+        <span class="skill-chip">Ollama (LLaMA 3)</span>
+        <span class="skill-chip">scikit-learn</span>
+        <span class="skill-chip">Transformer Embeddings (E5)</span>
+        <span class="skill-chip">RAG</span>
+        <span class="skill-chip">Hybrid Search (BM25 + Dense)</span>
+        <span class="skill-chip">Cross-Encoder Reranking</span>
+        <span class="skill-chip">LLM Evaluation</span>
+        <span class="skill-chip">MCP (Model Context Protocol)</span>
+        <span class="skill-chip">Prompt-Injection Defense</span>
       </div>
     </div>
 
-    <!-- Databases -->
     <div class="stack-card">
       <h3>Databases</h3>
-
-      <div class="stack-item">
-        <span class="stack-label">MySQL</span>
-        <div class="stack-bar"><span class="fill mysql"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">PostgreSQL</span>
-        <div class="stack-bar"><span class="fill postgres"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">MongoDB</span>
-        <div class="stack-bar"><span class="fill mongo"></span></div>
-        <span class="stack-percent">65%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">NoSQL</span>
-        <div class="stack-bar"><span class="fill nosql"></span></div>
-        <span class="stack-percent">65%</span>
+      <div class="skill-chips">
+        <span class="skill-chip">ChromaDB</span>
+        <span class="skill-chip">FAISS</span>
+        <span class="skill-chip">PostgreSQL</span>
+        <span class="skill-chip">MySQL</span>
       </div>
     </div>
 
-    <!-- Cloud & Tools -->
     <div class="stack-card">
-      <h3>Cloud, DevOps & Tools</h3>
-
-      <div class="stack-item">
-        <span class="stack-label">AWS</span>
-        <div class="stack-bar"><span class="fill aws"></span></div>
-        <span class="stack-percent">65%</span>
+      <h3>Backend &amp; Testing</h3>
+      <div class="skill-chips">
+        <span class="skill-chip">Flask</span>
+        <span class="skill-chip">REST API Design</span>
+        <span class="skill-chip">pytest</span>
+        <span class="skill-chip">Mocks / Fakes</span>
+        <span class="skill-chip">GitHub Actions (CI)</span>
+        <span class="skill-chip">Git</span>
+        <span class="skill-chip">Linux</span>
       </div>
+    </div>
 
-      <div class="stack-item">
-        <span class="stack-label">Docker</span>
-        <div class="stack-bar"><span class="fill docker"></span></div>
-        <span class="stack-percent">60%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Jenkins</span>
-        <div class="stack-bar"><span class="fill jenkins"></span></div>
-        <span class="stack-percent">55%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Git</span>
-        <div class="stack-bar"><span class="fill git"></span></div>
-        <span class="stack-percent">85%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Postman</span>
-        <div class="stack-bar"><span class="fill postman"></span></div>
-        <span class="stack-percent">80%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Jira</span>
-        <div class="stack-bar"><span class="fill jira"></span></div>
-        <span class="stack-percent">70%</span>
-      </div>
-
-      <div class="stack-item">
-        <span class="stack-label">Linux</span>
-        <div class="stack-bar"><span class="fill linux"></span></div>
-        <span class="stack-percent">75%</span>
+    <div class="stack-card">
+      <h3>Cloud, Security &amp; UIs</h3>
+      <div class="skill-chips">
+        <span class="skill-chip">AWS (EC2, S3, Lambda, IAM, VPC)</span>
+        <span class="skill-chip">Scapy</span>
+        <span class="skill-chip">Python Cryptography</span>
+        <span class="skill-chip">SHA-256</span>
+        <span class="skill-chip">Streamlit</span>
+        <span class="skill-chip">Gradio</span>
+        <span class="skill-chip">Flutter</span>
       </div>
     </div>
 
@@ -466,6 +440,7 @@ Built a RAG + Knowledge Graph chatbot achieving <b>sub-3s</b> responses and redu
     <footer>
         <ul>
             <li><a href="#about-me">About</a></li>
+            <li><a href="#education">Education</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
